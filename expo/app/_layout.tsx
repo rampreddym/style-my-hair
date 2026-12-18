@@ -1,7 +1,10 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { DMSerifDisplay_400Regular } from "@expo-google-fonts/dm-serif-display";
+import { FiraSans_400Regular, FiraSans_500Medium, FiraSans_600SemiBold } from "@expo-google-fonts/fira-sans";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -57,11 +60,18 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded, fontError] = useFonts({
+    DMSerifDisplay_400Regular,
+    FiraSans_400Regular,
+    FiraSans_500Medium,
+    FiraSans_600SemiBold,
+  });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
-    colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+    // Mirra is dark in both appearances, so Quick view is pinned to dark as app.json pins the phones.
+    colorScheme.set(userInterfaceStyle === "light" || userInterfaceStyle === "automatic" ? "dark" : userInterfaceStyle);
   }, []);
 
   useLayoutEffect(() => {
@@ -71,7 +81,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsLoaded && !fontError)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -84,7 +94,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
+                <StatusBar style="light" />
                 <ExpandHost>
                   <Stack
                     screenOptions={{

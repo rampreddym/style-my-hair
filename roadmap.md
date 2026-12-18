@@ -23,4 +23,6 @@
 
 # Phone app
 - [x] Upgrade the web app to TanStack Start
-- [ ] Add the Android and iPhone app in this project (waits on the user's next message after the upgrade)
+- [x] Add the Android and iPhone app in this project (Today, Looks, Stylists, Visits, look and stylist pages, with example content)
+- [ ] Connect the phone app to Mirra accounts and live data: sign-in, real stylists, booking, visits, AI try-on (waits on the account connection file that appears at the start of the next message)
+- [ ] Replace the web app's mismatched hairstyle photos (makeup palette, city skyline) with the new lookbook set, if the user wants

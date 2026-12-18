@@ -6,3 +6,4 @@
 - The web app runs on TanStack Start with file routes in `src/routes/`; page components stay in `src/pages/` and navigate through `src/lib/router-compat.tsx`, because pages render on the server first and a phone app can only be added beside this stack.
 - Backend functions stay in `supabase/functions/` rather than moving into the web app, because the native iOS app calls the same functions by name.
 - The native iOS app lives in `ios-native/` (SwiftUI, XcodeGen project.yml) and shares the same backend tables and server functions as the web app, so both clients stay in sync.
+- The App Store and Google Play app is the Expo app in `expo/` (Expo Router, NativeWind), dark in both appearances with the same Studio Noir palette and fonts; it reads and writes shared data only through operations under `src/routes/api/public/`, because installed builds keep calling the routes they shipped with.
