@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
-import L from "leaflet";
+import type * as Leaflet from "leaflet";
+
+type L = typeof Leaflet;
 import "leaflet/dist/leaflet.css";
 
 interface MapPreviewProps {
@@ -7,12 +9,12 @@ interface MapPreviewProps {
   longitude: number;
   label?: string;
   className?: string;
-  avatarUrl?: string;
-  avatarFallback?: string;
+  avatarUrl?: string | undefined;
+  avatarFallback?: string | undefined;
 }
 
 // Create custom avatar marker icon
-const createAvatarIcon = (avatarUrl?: string, avatarFallback?: string) => {
+const createAvatarIcon = (L: L, avatarUrl?: string, avatarFallback?: string) => {
   const initial = avatarFallback?.charAt(0) || "?";
   
   const html = avatarUrl
@@ -32,7 +34,7 @@ const createAvatarIcon = (avatarUrl?: string, avatarFallback?: string) => {
 };
 
 // Default marker icon as fallback
-const defaultIcon = L.icon({
+const createDefaultIcon = (L: L) => L.icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
   iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
@@ -51,44 +53,53 @@ export const MapPreview = ({
   avatarFallback
 }: MapPreviewProps) => {
   const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<L.Map | null>(null);
+  const mapInstanceRef = useRef<Leaflet.Map | null>(null);
 
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
 
-    // Initialize map
-    const map = L.map(mapRef.current, {
-      center: [latitude, longitude],
-      zoom: 15,
-      zoomControl: false,
-      attributionControl: false,
-      dragging: false,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      touchZoom: false,
+    let cancelled = false;
+
+    // Leaflet touches `window` when it loads, so it is imported in the browser only.
+    import("leaflet").then((mod) => {
+      const L = (mod.default ?? mod) as L;
+      if (cancelled || !mapRef.current || mapInstanceRef.current) return;
+
+      // Initialize map
+      const map = L.map(mapRef.current, {
+        center: [latitude, longitude],
+        zoom: 15,
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        touchZoom: false,
+      });
+
+      // Add OpenStreetMap tiles
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+      }).addTo(map);
+
+      // Use avatar icon if provided, otherwise default
+      const icon = avatarUrl || avatarFallback 
+        ? createAvatarIcon(L, avatarUrl, avatarFallback)
+        : createDefaultIcon(L);
+
+      // Add marker
+      const marker = L.marker([latitude, longitude], { icon }).addTo(map);
+    
+      if (label) {
+        marker.bindPopup(label);
+      }
+
+      mapInstanceRef.current = map;
     });
 
-    // Add OpenStreetMap tiles
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-    }).addTo(map);
-
-    // Use avatar icon if provided, otherwise default
-    const icon = avatarUrl || avatarFallback 
-      ? createAvatarIcon(avatarUrl, avatarFallback)
-      : defaultIcon;
-
-    // Add marker
-    const marker = L.marker([latitude, longitude], { icon }).addTo(map);
-    
-    if (label) {
-      marker.bindPopup(label);
-    }
-
-    mapInstanceRef.current = map;
-
     return () => {
-      map.remove();
+      cancelled = true;
+      mapInstanceRef.current?.remove();
       mapInstanceRef.current = null;
     };
   }, [latitude, longitude, label, avatarUrl, avatarFallback]);

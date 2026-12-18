@@ -7,7 +7,7 @@ interface Service {
   name: string;
   price: number;
   duration_minutes: number;
-  description?: string;
+  description?: string | null | undefined;
 }
 
 interface ServiceCartProps {

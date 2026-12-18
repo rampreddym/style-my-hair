@@ -13,10 +13,10 @@ interface Message {
   from_user_id: string;
   to_user_id: string;
   content: string;
-  is_image: boolean;
-  image_url?: string;
+  is_image: boolean | null;
+  image_url?: string | null;
   created_at: string;
-  read_at?: string;
+  read_at?: string | null;
 }
 
 interface ChatWindowProps {

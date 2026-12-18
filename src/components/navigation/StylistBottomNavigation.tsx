@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { User, Calendar, DollarSign, Scissors } from "lucide-react";
 import { PillDock } from "./PillDock";
@@ -27,7 +27,7 @@ export function StylistBottomNavigation() {
     <PillDock
       items={stylistNavItems.map((item) => ({
         path: item.path,
-        label: t(item.labelKey, undefined) as string,
+        label: t(item.labelKey) as string,
         icon: item.icon,
         active: isActive(item.path),
       }))}

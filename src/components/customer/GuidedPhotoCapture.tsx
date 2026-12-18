@@ -92,7 +92,7 @@ export const GuidedPhotoCapture = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
 
-  const currentGuide = photoGuideIds[currentStep];
+  const currentGuide = photoGuideIds[currentStep] ?? photoGuideIds[0]!;
   const completedPhotos = Object.keys(photos).length;
   const totalPhotos = photoGuideIds.length;
 

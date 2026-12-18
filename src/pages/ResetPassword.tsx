@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ const ResetPassword = () => {
   const handleResetPassword = async () => {
     const result = emailSchema.safeParse(email);
     if (!result.success) {
-      toast({ title: t("auth.validationError"), description: result.error.errors[0].message, variant: "destructive" });
+      toast({ title: t("auth.validationError"), description: result.error.errors[0]?.message ?? "", variant: "destructive" });
       return;
     }
 

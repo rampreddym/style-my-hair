@@ -147,7 +147,7 @@ export const StylistSearchFilters = ({
 
       {/* Expandable filter panel */}
       {showFilters && (
-        <Card className="p-4 space-y-5 border-primary/20 bg-card/80 backdrop-blur-sm animate-fade-in">
+        <Card className="p-4 space-y-5 border-primary/20 bg-card/80 backdrop-blur-xs animate-fade-in">
           {/* Service type */}
           {availableServices.length > 0 && (
             <div className="space-y-2">
@@ -229,7 +229,7 @@ export const StylistSearchFilters = ({
               <Slider
                 value={[filters.maxPrice ?? maxServicePrice]}
                 onValueChange={([v]) =>
-                  updateFilter({ maxPrice: v >= maxServicePrice ? null : v })
+                  updateFilter({ maxPrice: v === undefined || v >= maxServicePrice ? null : v })
                 }
                 min={0}
                 max={maxServicePrice}

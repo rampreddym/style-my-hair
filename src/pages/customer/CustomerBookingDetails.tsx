@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +27,7 @@ interface Service {
   name: string;
   price: number;
   duration_minutes: number;
-  description?: string;
+  description?: string | null | undefined;
 }
 
 const CustomerBookingDetails = () => {
@@ -125,7 +125,7 @@ const CustomerBookingDetails = () => {
   };
 
   const fetchData = async () => {
-    if (!customerId) return;
+    if (!customerId || !stylistId) return;
     
     setLoading(true);
 
@@ -189,6 +189,7 @@ const CustomerBookingDetails = () => {
     try {
       const appointmentDateTime = `${appointmentDate}T${appointmentTime}:00`;
       const primaryService = selectedServices[0];
+      if (!primaryService) throw new Error("No service selected");
       const totalPrice = selectedServices.reduce((sum, s) => sum + s.price, 0);
       
       // Create appointment
@@ -496,7 +497,7 @@ const CustomerBookingDetails = () => {
                   selectedDate={appointmentDate}
                   selectedTime={appointmentTime}
                   customerId={customerId || undefined}
-                  serviceId={selectedServices[0].id}
+                  serviceId={selectedServices[0]?.id}
                   serviceName={selectedServices.map(s => s.name).join(", ")}
                 />
               </CardContent>

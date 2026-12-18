@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface StylistLocationLinkProps {
-  address?: string;
-  latitude?: number;
-  longitude?: number;
+  address?: string | undefined;
+  latitude?: number | undefined;
+  longitude?: number | undefined;
   stylistName?: string;
   variant?: "inline" | "button" | "card";
   className?: string;

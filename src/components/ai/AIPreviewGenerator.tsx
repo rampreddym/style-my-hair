@@ -100,7 +100,7 @@ export const AIPreviewGenerator = ({
           {/* Progress */}
           <div className="w-full max-w-xs space-y-3">
             <div className="text-center">
-              <p className="text-lg font-medium text-foreground">{currentStage.message}</p>
+              <p className="text-lg font-medium text-foreground">{currentStage?.message}</p>
               <p className="text-sm text-muted-foreground mt-1">
                 ~{Math.max(5, Math.round(45 - (progress * 0.45)))} seconds remaining
               </p>

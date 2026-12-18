@@ -13,11 +13,11 @@ interface TimeSlotPickerProps {
   stylistId: string;
   serviceDuration: number;
   onSlotSelect: (date: string, time: string) => void;
-  selectedDate?: string;
-  selectedTime?: string;
-  customerId?: string;
-  serviceId?: string;
-  serviceName?: string;
+  selectedDate?: string | undefined;
+  selectedTime?: string | undefined;
+  customerId?: string | undefined;
+  serviceId?: string | undefined;
+  serviceName?: string | undefined;
 }
 
 interface Availability {
@@ -61,7 +61,7 @@ export function TimeSlotPicker({
         .eq("stylist_id", stylistId)
         .eq("is_available", true);
 
-      if (availData) setAvailability(availData);
+      if (availData) setAvailability(availData.map((a) => ({ ...a, is_available: a.is_available ?? false })));
 
       // Fetch existing appointments for the next 30 days
       const thirtyDaysFromNow = addDays(new Date(), 30);
@@ -122,8 +122,8 @@ export function TimeSlotPicker({
     appointments: ExistingAppointment[]
   ): string[] => {
     const slots: string[] = [];
-    const [startHour, startMin] = startTime.split(":").map(Number);
-    const [endHour, endMin] = endTime.split(":").map(Number);
+    const [startHour = 0, startMin = 0] = startTime.split(":").map(Number);
+    const [endHour = 0, endMin = 0] = endTime.split(":").map(Number);
 
     let currentTime = setMinutes(setHours(date, startHour), startMin);
     const endDateTime = setMinutes(setHours(date, endHour), endMin);

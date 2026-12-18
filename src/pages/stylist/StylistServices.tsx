@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +16,7 @@ import { getUserFriendlyError } from '@/lib/errorHandler';
 interface Service {
   id?: string;
   name: string;
-  description: string;
+  description: string | null;
   duration_minutes: number;
   price: number;
 }
@@ -242,7 +242,7 @@ const StylistServices = () => {
               <div className="space-y-2">
                 <Label>{t("stylistServices.descriptionOptional")}</Label>
                 <Textarea
-                  value={newService.description}
+                  value={newService.description ?? ""}
                   onChange={(e) => setNewService({ ...newService, description: e.target.value })}
                   placeholder={t("stylistServices.descriptionPlaceholder")}
                   rows={2}

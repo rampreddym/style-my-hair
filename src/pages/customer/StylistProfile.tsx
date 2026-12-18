@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,6 +44,7 @@ const StylistProfile = () => {
   }, [stylistId]);
 
   const fetchData = async () => {
+    if (!stylistId) return;
     setLoading(true);
 
     // Fetch stylist details
@@ -120,7 +121,7 @@ const StylistProfile = () => {
               variant="secondary" 
               size="icon"
               onClick={() => navigate(-1)}
-              className="rounded-full bg-background/80 backdrop-blur-sm shadow-md"
+              className="rounded-full bg-background/80 backdrop-blur-xs shadow-md"
             >
               <ArrowLeft className="w-4 h-4" />
             </Button>
@@ -251,7 +252,7 @@ const StylistProfile = () => {
                         setLightboxIndex(i);
                         setLightboxOpen(true);
                       }}
-                      className="aspect-square rounded-lg overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary transition-transform hover:scale-[1.02] active:scale-95"
+                      className="aspect-square rounded-lg overflow-hidden focus:outline-hidden focus:ring-2 focus:ring-primary transition-transform hover:scale-[1.02] active:scale-95"
                     >
                       <img
                         src={photo.image_url}

@@ -121,7 +121,7 @@ const SavedCardSelector = ({
                 : "border-border hover:border-muted-foreground/30"
             }`}
           >
-            <div className="text-lg">{brandIcons[card.brand] || brandIcons.unknown}</div>
+            <div className="text-lg">{brandIcons[card.brand] || brandIcons["unknown"]}</div>
             <div className="flex-1 text-left">
               <p className="text-sm font-medium text-foreground capitalize">
                 {card.brand} •••• {card.last4}

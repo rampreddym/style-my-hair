@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
@@ -100,8 +100,7 @@ const CustomerBooking = () => {
     const svcMap: Record<string, any[]> = {};
     if (servicesRes.data) {
       for (const svc of servicesRes.data) {
-        if (!svcMap[svc.stylist_id]) svcMap[svc.stylist_id] = [];
-        svcMap[svc.stylist_id].push(svc);
+        (svcMap[svc.stylist_id] ??= []).push(svc);
       }
     }
     setStylistServices(svcMap);
@@ -110,19 +109,20 @@ const CustomerBooking = () => {
     // Build stylist→portfolio map
     const pfMap: Record<string, string[]> = {};
     for (const p of portfolioRes.data ?? []) {
-      if (!pfMap[p.stylist_id]) pfMap[p.stylist_id] = [];
-      pfMap[p.stylist_id].push(p.image_url);
+      (pfMap[p.stylist_id] ??= []).push(p.image_url);
     }
     setStylistPortfolio(pfMap);
 
 
     if (stylistsRes.data) {
       const customer = customerRes.data;
-      if (customer?.latitude && customer?.longitude) {
+      const customerLat = customer?.latitude;
+      const customerLng = customer?.longitude;
+      if (customerLat && customerLng) {
         const withDistance = stylistsRes.data.map((s) => ({
           ...s,
           distance: s.latitude && s.longitude
-            ? calculateDistance(customer.latitude, customer.longitude, s.latitude, s.longitude)
+            ? calculateDistance(customerLat, customerLng, s.latitude, s.longitude)
             : null,
         }));
         setStylists(withDistance.sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity)));

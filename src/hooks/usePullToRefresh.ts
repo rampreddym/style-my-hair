@@ -32,6 +32,7 @@ export function usePullToRefresh({
       if (disabled || isRefreshing) return;
       
       const touch = e.touches[0];
+      if (!touch) return;
       startY.current = touch.clientY;
       
       const scrollElement = e.currentTarget as HTMLElement;
@@ -46,6 +47,7 @@ export function usePullToRefresh({
       if (scrollTop.current > 0) return;
 
       const touch = e.touches[0];
+      if (!touch) return;
       const deltaY = touch.clientY - startY.current;
 
       if (deltaY > 0) {

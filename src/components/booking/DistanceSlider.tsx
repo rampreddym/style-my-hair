@@ -21,7 +21,7 @@ export const DistanceSlider = ({ value, onChange, maxDistance = 50 }: DistanceSl
       </div>
       <Slider
         value={[value]}
-        onValueChange={([val]) => onChange(val)}
+        onValueChange={([val]) => { if (val !== undefined) onChange(val); }}
         min={1}
         max={maxDistance}
         step={1}

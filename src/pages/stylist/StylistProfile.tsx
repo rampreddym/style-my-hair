@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,8 +19,8 @@ import { getUserFriendlyError } from '@/lib/errorHandler';
 interface PortfolioPhoto {
   id?: string;
   image_url: string;
-  hair_type?: string;
-  style_type?: string;
+  hair_type?: string | null | undefined;
+  style_type?: string | null | undefined;
 }
 
 const StylistProfile = () => {
@@ -240,7 +240,7 @@ const StylistProfile = () => {
   const removePortfolioPhoto = async (index: number) => {
     const photo = portfolio[index];
     
-    if (photo.id && existingStylistId) {
+    if (photo?.id && existingStylistId) {
       await supabase.from("stylist_portfolio").delete().eq("id", photo.id);
     }
     
@@ -306,8 +306,7 @@ const StylistProfile = () => {
             address: formData.address,
             specialties: specialties,
             photo_url: photoUrl,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
           })
           .eq("id", existingStylistId);
 
@@ -328,8 +327,7 @@ const StylistProfile = () => {
             address: formData.address,
             specialties: specialties,
             photo_url: photoUrl,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
           })
           // Column-level grants hide Stripe/onboarding fields from regular
           // users, so RETURNING * fails with "permission denied" — read back

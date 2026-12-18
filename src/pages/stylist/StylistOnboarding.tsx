@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -16,8 +16,8 @@ import { getUserFriendlyError } from '@/lib/errorHandler';
 interface PortfolioPhoto {
   id?: string;
   image_url: string;
-  hair_type?: string;
-  style_type?: string;
+  hair_type?: string | null | undefined;
+  style_type?: string | null | undefined;
 }
 
 interface DayAvailability {
@@ -127,8 +127,8 @@ const StylistOnboarding = () => {
           setAvailability(
             availData.map((a) => ({
               day: a.day_of_week,
-              dayName: dayNames[a.day_of_week],
-              isAvailable: a.is_available,
+              dayName: dayNames[a.day_of_week] ?? "",
+              isAvailable: a.is_available ?? false,
               startTime: a.start_time,
               endTime: a.end_time,
             }))
@@ -197,8 +197,7 @@ const StylistOnboarding = () => {
             specialties,
             certifications,
             photo_url: photoUrl,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
             onboarding_step: nextStep,
             onboarding_completed: nextStep > 5,
           })
@@ -210,7 +209,7 @@ const StylistOnboarding = () => {
           .from("stylists")
           .insert({
             user_id: user.id,
-            email: user.email,
+            email: user.email ?? "",
             name: formData.name,
             phone: formData.phone,
             business_name: formData.business_name,
@@ -220,8 +219,7 @@ const StylistOnboarding = () => {
             specialties,
             certifications,
             photo_url: photoUrl,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
             onboarding_step: nextStep,
           })
           // Column-level grants hide Stripe/onboarding fields from regular
@@ -245,8 +243,8 @@ const StylistOnboarding = () => {
             portfolio.map((p) => ({
               stylist_id: stylistId,
               image_url: p.image_url,
-              hair_type: p.hair_type,
-              style_type: p.style_type,
+              hair_type: p.hair_type ?? null,
+              style_type: p.style_type ?? null,
             }))
           );
         }

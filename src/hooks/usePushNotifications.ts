@@ -82,8 +82,8 @@ export function usePushNotifications() {
       const { error } = await supabase.from('push_subscriptions').upsert({
         user_id: user.id,
         endpoint: subscriptionJson.endpoint!,
-        p256dh: subscriptionJson.keys!.p256dh,
-        auth: subscriptionJson.keys!.auth,
+        p256dh: subscriptionJson.keys!["p256dh"]!,
+        auth: subscriptionJson.keys!["auth"]!,
       }, {
         onConflict: 'user_id,endpoint'
       });

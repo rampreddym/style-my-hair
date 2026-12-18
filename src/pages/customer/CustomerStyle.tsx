@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -219,6 +219,7 @@ const CustomerStyle = () => {
   };
 
   const selectImage = async (imageId: string) => {
+    if (!customerId) return;
     await supabase
       .from("customer_generated_styles")
       .update({ selected: false })
@@ -324,7 +325,7 @@ const CustomerStyle = () => {
                           alt={`${photo.photo_type} hair reference`}
                            className="img-ring w-full h-full object-cover"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-background/80 backdrop-blur-sm px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-foreground">
+                        <div className="absolute inset-x-0 bottom-0 bg-background/80 backdrop-blur-xs px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-foreground">
                           {photo.photo_type}
                         </div>
                       </button>

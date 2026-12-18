@@ -235,7 +235,7 @@ export const useSmartBookingSuggestion = ({
   // Get the best recommendation (for auto-select)
   const getBestRecommendation = (): StylistMatch | null => {
     if (aiRecommendations.length === 0) return null;
-    return aiRecommendations[0];
+    return aiRecommendations[0] ?? null;
   };
 
   useEffect(() => {

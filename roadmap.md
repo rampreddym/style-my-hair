@@ -20,3 +20,7 @@
 - [x] Rebuild the full film with word-level visual synchronization and no white text blocks
 - [x] Keep licensed music level constant under narration, then raise it only after the final question
 - [x] Verify and deliver the rebuilt 1080p product film
+
+# Phone app
+- [x] Upgrade the web app to TanStack Start
+- [ ] Add the Android and iPhone app in this project (waits on the user's next message after the upgrade)

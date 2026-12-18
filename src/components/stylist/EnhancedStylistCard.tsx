@@ -53,7 +53,7 @@ export const EnhancedStylistCard = ({
   const isNew = !stylist.total_reviews || stylist.total_reviews === 0;
 
   const sortedServices = [...services].sort((a, b) => a.price - b.price);
-  const startingPrice = sortedServices.length > 0 ? sortedServices[0].price : null;
+  const startingPrice = sortedServices[0]?.price ?? null;
   const topServices = sortedServices.slice(0, 3);
 
   // Portfolio: top 3 cuts first, fall back to the profile photo

@@ -12,14 +12,14 @@ import { getUserFriendlyError } from '@/lib/errorHandler';
 interface PortfolioPhoto {
   id?: string;
   image_url: string;
-  hair_type?: string;
-  style_type?: string;
+  hair_type?: string | null | undefined;
+  style_type?: string | null | undefined;
 }
 
 interface PortfolioStepProps {
   portfolio: PortfolioPhoto[];
   setPortfolio: (photos: PortfolioPhoto[]) => void;
-  stylistId?: string;
+  stylistId?: string | undefined;
 }
 
 const HAIR_TYPES = ["Straight", "Wavy", "Curly", "Coily"];
@@ -62,10 +62,12 @@ export const PortfolioStep = ({ portfolio, setPortfolio, stylistId }: PortfolioS
 
   const updatePhotoTags = (index: number, field: "hair_type" | "style_type", value: string) => {
     const updated = [...portfolio];
-    if (updated[index][field] === value) {
-      updated[index][field] = undefined;
+    const photo = updated[index];
+    if (!photo) return;
+    if (photo[field] === value) {
+      photo[field] = undefined;
     } else {
-      updated[index][field] = value;
+      photo[field] = value;
     }
     setPortfolio(updated);
   };
@@ -157,7 +159,7 @@ export const PortfolioStep = ({ portfolio, setPortfolio, stylistId }: PortfolioS
                   {HAIR_TYPES.map((type) => (
                     <Badge
                       key={type}
-                      variant={portfolio[selectedPhoto].hair_type === type ? "default" : "outline"}
+                      variant={portfolio[selectedPhoto]?.hair_type === type ? "default" : "outline"}
                       className="cursor-pointer"
                       onClick={() => updatePhotoTags(selectedPhoto, "hair_type", type)}
                     >
@@ -173,7 +175,7 @@ export const PortfolioStep = ({ portfolio, setPortfolio, stylistId }: PortfolioS
                   {STYLE_TYPES.map((type) => (
                     <Badge
                       key={type}
-                      variant={portfolio[selectedPhoto].style_type === type ? "default" : "outline"}
+                      variant={portfolio[selectedPhoto]?.style_type === type ? "default" : "outline"}
                       className="cursor-pointer"
                       onClick={() => updatePhotoTags(selectedPhoto, "style_type", type)}
                     >

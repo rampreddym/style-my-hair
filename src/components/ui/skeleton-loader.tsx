@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
@@ -31,8 +32,13 @@ export const SkeletonLoader = ({
   tip,
   className 
 }: SkeletonLoaderProps) => {
-  const randomTip = tip || loadingTips[Math.floor(Math.random() * loadingTips.length)];
-  const message = stageMessages[stage] || stageMessages.loading;
+  // Pick the random tip after mount so the first paint matches the server's.
+  const [tipIndex, setTipIndex] = useState(0);
+  useEffect(() => {
+    setTipIndex(Math.floor(Math.random() * loadingTips.length));
+  }, []);
+  const randomTip = tip || loadingTips[tipIndex];
+  const message = stageMessages[stage] || stageMessages["loading"];
 
   return (
     <div className={cn("flex flex-col items-center justify-center p-6 space-y-6", className)}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,7 +89,7 @@ const CustomerProfile = () => {
       }
       
       // Extract name from Google OAuth metadata
-      const googleName = user.user_metadata?.full_name || user.user_metadata?.name || "";
+      const googleName = user.user_metadata?.["full_name"] || user.user_metadata?.["name"] || "";
       
       if (existingCustomer) {
         setExistingCustomerId(existingCustomer.id);
@@ -257,8 +257,7 @@ const CustomerProfile = () => {
             age: formData.age ? parseInt(formData.age) : null,
             preferred_style_description: formData.preferred_style_description,
             preferred_style_category: formData.preferred_style_category,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
             share_ai_styles_with_stylist: formData.share_ai_styles_with_stylist,
           })
           .eq("id", existingCustomerId);
@@ -277,8 +276,7 @@ const CustomerProfile = () => {
             age: formData.age ? parseInt(formData.age) : null,
             preferred_style_description: formData.preferred_style_description,
             preferred_style_category: formData.preferred_style_category,
-            latitude: location?.lat,
-            longitude: location?.lng,
+            ...(location ? { latitude: location.lat, longitude: location.lng } : {}),
             share_ai_styles_with_stylist: formData.share_ai_styles_with_stylist,
           })
           .select()

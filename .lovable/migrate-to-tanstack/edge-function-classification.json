@@ -1,0 +1,112 @@
+{
+ "functions": [
+  {
+   "name": "autocomplete-address",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "check-waitlist",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "confirm-payment",
+   "classification": "external caller",
+   "signal": "called by the native iOS app in ios-native/ as well as src/",
+   "outcome": "left"
+  },
+  {
+   "name": "create-payment",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  },
+  {
+   "name": "create-payment-intent",
+   "classification": "external caller",
+   "signal": "called by the native iOS app in ios-native/ as well as src/",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-hairstyle",
+   "classification": "external caller",
+   "signal": "called by the native iOS app in ios-native/ as well as src/",
+   "outcome": "left"
+  },
+  {
+   "name": "generate-stylist-instructions",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "get-place-details",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "get-stripe-key",
+   "classification": "external caller",
+   "signal": "called by the native iOS app in ios-native/ as well as src/",
+   "outcome": "left"
+  },
+  {
+   "name": "get-vapid-key",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "google-business-auth-url",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "google-business-import-reviews",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "import-google-reviews",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "list-payment-methods",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "pay-with-saved-card",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "search-google-places",
+   "classification": "external caller",
+   "signal": "part of the function surface the native iOS app shares with the web app (AGENTS.md rule: both clients use the same backend functions); called from src/ today",
+   "outcome": "left"
+  },
+  {
+   "name": "send-booking-sms",
+   "classification": "external caller",
+   "signal": "called by the native iOS app in ios-native/ as well as src/",
+   "outcome": "left"
+  },
+  {
+   "name": "send-push-notification",
+   "classification": "cron target",
+   "signal": "has a cron/service-role action and is invoked by the check-waitlist function, in addition to src/",
+   "outcome": "left"
+  }
+ ]
+}

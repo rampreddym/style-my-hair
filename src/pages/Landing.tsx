@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,7 +73,7 @@ const Landing = () => {
     }
   };
 
-  const shareUrl = `${window.location.origin}/launch?ref=${referralCode}`;
+  const shareUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/launch?ref=${referralCode}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -124,7 +124,7 @@ const Landing = () => {
                 placeholder="Your name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="bg-card/80 border-border/50 h-12 text-base backdrop-blur-sm"
+                className="bg-card/80 border-border/50 h-12 text-base backdrop-blur-xs"
               />
               <Input
                 type="email"
@@ -132,7 +132,7 @@ const Landing = () => {
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-card/80 border-border/50 h-12 text-base backdrop-blur-sm"
+                className="bg-card/80 border-border/50 h-12 text-base backdrop-blur-xs"
               />
               <Button
                 type="submit"
@@ -159,7 +159,7 @@ const Landing = () => {
                 <span className="text-lg font-semibold">You're on the list!</span>
               </div>
 
-              <div className="p-4 rounded-xl bg-card/80 border border-border/50 backdrop-blur-sm text-left space-y-3">
+              <div className="p-4 rounded-xl bg-card/80 border border-border/50 backdrop-blur-xs text-left space-y-3">
                 <p className="text-sm text-muted-foreground">Share your link to skip the line:</p>
                 <div className="flex gap-2">
                   <Input readOnly value={shareUrl} className="bg-secondary/50 text-sm" />
