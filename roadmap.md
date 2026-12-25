@@ -24,5 +24,9 @@
 # Phone app
 - [x] Upgrade the web app to TanStack Start
 - [x] Add the Android and iPhone app in this project (Today, Looks, Stylists, Visits, look and stylist pages, with example content)
-- [ ] Connect the phone app to Mirra accounts and live data: sign-in, real stylists, booking, visits, AI try-on (waits on the account connection file that appears at the start of the next message)
+- [x] Connect the phone app to Mirra accounts and live data: sign-in (email and Google), real stylists, booking with tip, card payment page, visits, cancel, account deletion
+- [ ] Publish the project so store builds reach the new backend steps (the user publishes)
+- [ ] Sign in with Apple in the phone app: waits on the user's own Apple credentials; App Store review expects it next to Google
+- [ ] Stylist tools, photos and AI try-on in the phone app (web only for now)
+- [ ] Web booking stores the chosen time without a time zone, so web-booked visits show shifted; fix if the user wants
 - [ ] Replace the web app's mismatched hairstyle photos (makeup palette, city skyline) with the new lookbook set, if the user wants

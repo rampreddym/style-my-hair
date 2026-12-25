@@ -8,6 +8,13 @@
       "when": 1790955333684,
       "tag": "0000_harden_payments_sharing_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798210018337,
+      "tag": "0001_stylist_busy_times",
+      "breakpoints": true
     }
   ]
 }

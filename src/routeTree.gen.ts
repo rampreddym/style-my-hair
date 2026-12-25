@@ -27,9 +27,17 @@ import { Route as StylistOnboardingRouteImport } from './routes/stylist/onboardi
 import { Route as StylistPaymentsRouteImport } from './routes/stylist/payments'
 import { Route as StylistProfileRouteImport } from './routes/stylist/profile'
 import { Route as StylistServicesRouteImport } from './routes/stylist/services'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicStylistsRouteImport } from './routes/api/public/stylists'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicVisitsRouteImport } from './routes/api/public/visits'
 import { Route as CustomerBookingIndexRouteImport } from './routes/customer/booking/index'
 import { Route as CustomerBookingStylistIdRouteImport } from './routes/customer/booking/$stylistId'
 import { Route as CustomerStylistStylistIdRouteImport } from './routes/customer/stylist/$stylistId'
+import { Route as ApiPublicStylistsIdRouteImport } from './routes/api/public/stylists.$id'
+import { Route as ApiPublicVisitsIdCancelRouteImport } from './routes/api/public/visits.$id.cancel'
+import { Route as ApiPublicVisitsIdConfirmPaymentRouteImport } from './routes/api/public/visits.$id.confirm-payment'
+import { Route as ApiPublicVisitsIdPayRouteImport } from './routes/api/public/visits.$id.pay'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -121,6 +129,26 @@ const StylistServicesRoute = StylistServicesRouteImport.update({
   path: '/stylist/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStylistsRoute = ApiPublicStylistsRouteImport.update({
+  id: '/api/public/stylists',
+  path: '/api/public/stylists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVisitsRoute = ApiPublicVisitsRouteImport.update({
+  id: '/api/public/visits',
+  path: '/api/public/visits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomerBookingIndexRoute = CustomerBookingIndexRouteImport.update({
   id: '/customer/booking/',
   path: '/customer/booking/',
@@ -138,6 +166,27 @@ const CustomerStylistStylistIdRoute =
     path: '/customer/stylist/$stylistId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicStylistsIdRoute = ApiPublicStylistsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicStylistsRoute,
+} as any)
+const ApiPublicVisitsIdCancelRoute = ApiPublicVisitsIdCancelRouteImport.update({
+  id: '/$id/cancel',
+  path: '/$id/cancel',
+  getParentRoute: () => ApiPublicVisitsRoute,
+} as any)
+const ApiPublicVisitsIdConfirmPaymentRoute =
+  ApiPublicVisitsIdConfirmPaymentRouteImport.update({
+    id: '/$id/confirm-payment',
+    path: '/$id/confirm-payment',
+    getParentRoute: () => ApiPublicVisitsRoute,
+  } as any)
+const ApiPublicVisitsIdPayRoute = ApiPublicVisitsIdPayRouteImport.update({
+  id: '/$id/pay',
+  path: '/$id/pay',
+  getParentRoute: () => ApiPublicVisitsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -158,9 +207,17 @@ export interface FileRoutesByFullPath {
   '/auth/': typeof AuthIndexRoute
   '/customer/': typeof CustomerIndexRoute
   '/stylist/': typeof StylistIndexRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/stylists': typeof ApiPublicStylistsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/visits': typeof ApiPublicVisitsRouteWithChildren
   '/customer/booking/$stylistId': typeof CustomerBookingStylistIdRoute
   '/customer/stylist/$stylistId': typeof CustomerStylistStylistIdRoute
   '/customer/booking/': typeof CustomerBookingIndexRoute
+  '/api/public/stylists/$id': typeof ApiPublicStylistsIdRoute
+  '/api/public/visits/$id/cancel': typeof ApiPublicVisitsIdCancelRoute
+  '/api/public/visits/$id/confirm-payment': typeof ApiPublicVisitsIdConfirmPaymentRoute
+  '/api/public/visits/$id/pay': typeof ApiPublicVisitsIdPayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -181,9 +238,17 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthIndexRoute
   '/customer': typeof CustomerIndexRoute
   '/stylist': typeof StylistIndexRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/stylists': typeof ApiPublicStylistsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/visits': typeof ApiPublicVisitsRouteWithChildren
   '/customer/booking/$stylistId': typeof CustomerBookingStylistIdRoute
   '/customer/stylist/$stylistId': typeof CustomerStylistStylistIdRoute
   '/customer/booking': typeof CustomerBookingIndexRoute
+  '/api/public/stylists/$id': typeof ApiPublicStylistsIdRoute
+  '/api/public/visits/$id/cancel': typeof ApiPublicVisitsIdCancelRoute
+  '/api/public/visits/$id/confirm-payment': typeof ApiPublicVisitsIdConfirmPaymentRoute
+  '/api/public/visits/$id/pay': typeof ApiPublicVisitsIdPayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -205,9 +270,17 @@ export interface FileRoutesById {
   '/auth/': typeof AuthIndexRoute
   '/customer/': typeof CustomerIndexRoute
   '/stylist/': typeof StylistIndexRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/stylists': typeof ApiPublicStylistsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/visits': typeof ApiPublicVisitsRouteWithChildren
   '/customer/booking/$stylistId': typeof CustomerBookingStylistIdRoute
   '/customer/stylist/$stylistId': typeof CustomerStylistStylistIdRoute
   '/customer/booking/': typeof CustomerBookingIndexRoute
+  '/api/public/stylists/$id': typeof ApiPublicStylistsIdRoute
+  '/api/public/visits/$id/cancel': typeof ApiPublicVisitsIdCancelRoute
+  '/api/public/visits/$id/confirm-payment': typeof ApiPublicVisitsIdConfirmPaymentRoute
+  '/api/public/visits/$id/pay': typeof ApiPublicVisitsIdPayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -230,9 +303,17 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/customer/'
     | '/stylist/'
+    | '/api/public/me'
+    | '/api/public/stylists'
+    | '/api/public/version'
+    | '/api/public/visits'
     | '/customer/booking/$stylistId'
     | '/customer/stylist/$stylistId'
     | '/customer/booking/'
+    | '/api/public/stylists/$id'
+    | '/api/public/visits/$id/cancel'
+    | '/api/public/visits/$id/confirm-payment'
+    | '/api/public/visits/$id/pay'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -253,9 +334,17 @@ export interface FileRouteTypes {
     | '/auth'
     | '/customer'
     | '/stylist'
+    | '/api/public/me'
+    | '/api/public/stylists'
+    | '/api/public/version'
+    | '/api/public/visits'
     | '/customer/booking/$stylistId'
     | '/customer/stylist/$stylistId'
     | '/customer/booking'
+    | '/api/public/stylists/$id'
+    | '/api/public/visits/$id/cancel'
+    | '/api/public/visits/$id/confirm-payment'
+    | '/api/public/visits/$id/pay'
   id:
     | '__root__'
     | '/'
@@ -276,9 +365,17 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/customer/'
     | '/stylist/'
+    | '/api/public/me'
+    | '/api/public/stylists'
+    | '/api/public/version'
+    | '/api/public/visits'
     | '/customer/booking/$stylistId'
     | '/customer/stylist/$stylistId'
     | '/customer/booking/'
+    | '/api/public/stylists/$id'
+    | '/api/public/visits/$id/cancel'
+    | '/api/public/visits/$id/confirm-payment'
+    | '/api/public/visits/$id/pay'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -300,6 +397,10 @@ export interface RootRouteChildren {
   AuthIndexRoute: typeof AuthIndexRoute
   CustomerIndexRoute: typeof CustomerIndexRoute
   StylistIndexRoute: typeof StylistIndexRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicStylistsRoute: typeof ApiPublicStylistsRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicVisitsRoute: typeof ApiPublicVisitsRouteWithChildren
   CustomerBookingStylistIdRoute: typeof CustomerBookingStylistIdRoute
   CustomerStylistStylistIdRoute: typeof CustomerStylistStylistIdRoute
   CustomerBookingIndexRoute: typeof CustomerBookingIndexRoute
@@ -433,6 +534,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StylistServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stylists': {
+      id: '/api/public/stylists'
+      path: '/api/public/stylists'
+      fullPath: '/api/public/stylists'
+      preLoaderRoute: typeof ApiPublicStylistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/visits': {
+      id: '/api/public/visits'
+      path: '/api/public/visits'
+      fullPath: '/api/public/visits'
+      preLoaderRoute: typeof ApiPublicVisitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/customer/booking/': {
       id: '/customer/booking/'
       path: '/customer/booking'
@@ -454,8 +583,63 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomerStylistStylistIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/stylists/$id': {
+      id: '/api/public/stylists/$id'
+      path: '/$id'
+      fullPath: '/api/public/stylists/$id'
+      preLoaderRoute: typeof ApiPublicStylistsIdRouteImport
+      parentRoute: typeof ApiPublicStylistsRoute
+    }
+    '/api/public/visits/$id/cancel': {
+      id: '/api/public/visits/$id/cancel'
+      path: '/$id/cancel'
+      fullPath: '/api/public/visits/$id/cancel'
+      preLoaderRoute: typeof ApiPublicVisitsIdCancelRouteImport
+      parentRoute: typeof ApiPublicVisitsRoute
+    }
+    '/api/public/visits/$id/confirm-payment': {
+      id: '/api/public/visits/$id/confirm-payment'
+      path: '/$id/confirm-payment'
+      fullPath: '/api/public/visits/$id/confirm-payment'
+      preLoaderRoute: typeof ApiPublicVisitsIdConfirmPaymentRouteImport
+      parentRoute: typeof ApiPublicVisitsRoute
+    }
+    '/api/public/visits/$id/pay': {
+      id: '/api/public/visits/$id/pay'
+      path: '/$id/pay'
+      fullPath: '/api/public/visits/$id/pay'
+      preLoaderRoute: typeof ApiPublicVisitsIdPayRouteImport
+      parentRoute: typeof ApiPublicVisitsRoute
+    }
   }
 }
+
+interface ApiPublicStylistsRouteChildren {
+  ApiPublicStylistsIdRoute: typeof ApiPublicStylistsIdRoute
+}
+
+const ApiPublicStylistsRouteChildren: ApiPublicStylistsRouteChildren = {
+  ApiPublicStylistsIdRoute: ApiPublicStylistsIdRoute,
+}
+
+const ApiPublicStylistsRouteWithChildren =
+  ApiPublicStylistsRoute._addFileChildren(ApiPublicStylistsRouteChildren)
+
+interface ApiPublicVisitsRouteChildren {
+  ApiPublicVisitsIdCancelRoute: typeof ApiPublicVisitsIdCancelRoute
+  ApiPublicVisitsIdConfirmPaymentRoute: typeof ApiPublicVisitsIdConfirmPaymentRoute
+  ApiPublicVisitsIdPayRoute: typeof ApiPublicVisitsIdPayRoute
+}
+
+const ApiPublicVisitsRouteChildren: ApiPublicVisitsRouteChildren = {
+  ApiPublicVisitsIdCancelRoute: ApiPublicVisitsIdCancelRoute,
+  ApiPublicVisitsIdConfirmPaymentRoute: ApiPublicVisitsIdConfirmPaymentRoute,
+  ApiPublicVisitsIdPayRoute: ApiPublicVisitsIdPayRoute,
+}
+
+const ApiPublicVisitsRouteWithChildren = ApiPublicVisitsRoute._addFileChildren(
+  ApiPublicVisitsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -476,6 +660,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthIndexRoute: AuthIndexRoute,
   CustomerIndexRoute: CustomerIndexRoute,
   StylistIndexRoute: StylistIndexRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicStylistsRoute: ApiPublicStylistsRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicVisitsRoute: ApiPublicVisitsRouteWithChildren,
   CustomerBookingStylistIdRoute: CustomerBookingStylistIdRoute,
   CustomerStylistStylistIdRoute: CustomerStylistStylistIdRoute,
   CustomerBookingIndexRoute: CustomerBookingIndexRoute,

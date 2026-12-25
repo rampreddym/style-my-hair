@@ -8,7 +8,9 @@ serve(async (req) => {
   try {
     const user = await requireUser(req);
     if (!user.email) throw new HttpError(400, "Account email required");
-    const { appointmentId, serviceName, stylistName } = await req.json();
+    const { appointmentId, serviceName, stylistName, returnTo } = await req.json();
+    // The phone app pays in a browser sheet that has no web session, so it returns to a page that needs none.
+    const fromApp = returnTo === "app";
 
     const admin = adminClient();
     const { price, tip } = await loadOwnedAppointment(admin, appointmentId, user.id);
@@ -37,8 +39,8 @@ serve(async (req) => {
           : []),
       ],
       mode: "payment" as const,
-      success_url: `${origin}/payment-success?appointment_id=${appointmentId}`,
-      cancel_url: `${origin}/customer/booking`,
+      success_url: `${origin}/payment-success?appointment_id=${appointmentId}${fromApp ? "&app=1" : ""}`,
+      cancel_url: fromApp ? `${origin}/payment-success?app=1&cancelled=1` : `${origin}/customer/booking`,
       metadata: { appointment_id: appointmentId, user_id: user.id },
     });
 

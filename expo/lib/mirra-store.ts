@@ -1,11 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSyncExternalStore } from "react";
 
-// What this phone remembers: the looks the person saved and whether they cleared the examples.
-type State = { saved: string[]; examplesCleared: boolean };
+// What this phone remembers on its own: the looks the person saved.
+type State = { saved: string[] };
 
 const KEY = "mirra.state.v1";
-let state: State = { saved: [], examplesCleared: false };
+let state: State = { saved: [] };
 const listeners = new Set<() => void>();
 
 function set(next: State) {
@@ -18,7 +18,7 @@ AsyncStorage.getItem(KEY)
   .then((raw) => {
     if (!raw) return;
     const parsed = JSON.parse(raw) as Partial<State>;
-    state = { saved: parsed.saved ?? [], examplesCleared: parsed.examplesCleared ?? false };
+    state = { saved: parsed.saved ?? [] };
     listeners.forEach((l) => l());
   })
   .catch(() => {});
@@ -37,8 +37,4 @@ export function useMirra(): State {
 export function toggleSaved(id: string) {
   const saved = state.saved.includes(id) ? state.saved.filter((s) => s !== id) : [id, ...state.saved];
   set({ ...state, saved });
-}
-
-export function setExamplesCleared(cleared: boolean) {
-  set({ ...state, examplesCleared: cleared });
 }

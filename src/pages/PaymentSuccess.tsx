@@ -9,17 +9,39 @@ const PaymentSuccess = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const appointmentId = searchParams.get("appointment_id");
+  // Opened from the phone app's payment sheet: there is no web session here, and the app confirms the charge itself.
+  const fromApp = searchParams.get("app") === "1";
+  const cancelled = searchParams.get("cancelled") === "1";
 
   useEffect(() => {
     // Ask the server to verify the charge with Stripe before marking it paid
-    if (appointmentId) {
+    if (appointmentId && !fromApp) {
       supabase.functions
         .invoke("confirm-payment", { body: { appointmentId } })
         .then(({ error }) => {
           if (error) console.error("Failed to confirm payment:", error);
         });
     }
-  }, [appointmentId]);
+  }, [appointmentId, fromApp]);
+
+  if (fromApp) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="max-w-md w-full">
+          <CardContent className="pt-8 pb-6 text-center space-y-3">
+            <h1 className="font-display text-3xl text-foreground">
+              {cancelled ? "Payment not finished" : "Payment received"}
+            </h1>
+            <p className="text-muted-foreground">
+              {cancelled
+                ? "Nothing was charged. Close this page to go back to the Mirra app."
+                : "Close this page to go back to the Mirra app. Your visit will show as paid."}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">

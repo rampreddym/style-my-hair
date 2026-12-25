@@ -928,6 +928,13 @@ export type Database = {
           stripe_onboarded: boolean
         }[]
       }
+      get_stylist_busy_times: {
+        Args: { _stylist_id: string }
+        Returns: {
+          duration_minutes: number
+          starts_at: string
+        }[]
+      }
       get_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
